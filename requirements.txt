@@ -1,8 +1,6 @@
 apprise
 certifi
 charset-normalizer
-cheroot
-cherrypy
 configobj
 CT3
 feedparser
@@ -10,12 +8,15 @@ guessit
 hachoir
 more-itertools
 notify2
-portend
 puremagic
 pycairo
 pygobject
 PySocks
 python-dateutil
+python-multipart
 rarfile
 rebulk
-sabctools~=9.6.3
+requests
+sabctools~=10.5.0
+starlette
+uvicorn
