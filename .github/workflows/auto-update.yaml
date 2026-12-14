@@ -15,7 +15,7 @@ on:
 
 env:
   # Github repository info (tag-prefix:owner/project) for every cargo-sources-${project}.json file
-  CARGO_MODULES: ':pyca/cryptography v:PyO3/maturin :ijl/orjson'
+  CARGO_MODULES: ':pyca/cryptography v:PyO3/maturin'
   CLONE_DIR: __checkouts__
   MANIFEST: org.sabnzbd.sabnzbd.yaml
   SDK_VERSION: '26.08'
@@ -119,7 +119,7 @@ jobs:
         run: |
           for item in ${{ env.CARGO_MODULES }}; do
             pkg="${item##*/}"
-            version="$(yq -r ".modules[4:-2] | map(select(.name == \"${pkg}\")) | .[].sources[1].url" \
+            version="$(yq -r ".modules[3:-2] | map(select(.name == \"${pkg}\")) | .[].sources[1].url" \
               ${{ env.MANIFEST }} | sed -n 's/.*-\([0-9.]\+\)\.tar\.gz$/\1/p')"
             # Fetch lock file
             curl --location --output "Cargo-${pkg}.lock" --silent --write-out \

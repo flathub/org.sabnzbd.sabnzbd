@@ -4,7 +4,7 @@ Flatpak for [SABnzbd](https://github.com/sabnzbd/sabnzbd).
 
 ## Build from source
 
-The information and commands below describe a completely manual update and build of the flatpak. In practice most of the work is automated via flathub's external-data-checker, this repository's auto-update workflow, and flathub-infra's build and publish actions triggered by commits to the master branch. Unless bugs show up or the automation goes off the rails, only the manifest (org.sabnzbd.sabnzbd.yaml) and the requirements-{flatpak,orjson,cryptography}.txt files occasionally need manual edits; requirements.txt as well as all pypi-dependencies and cargo-sources json files are fully generated.
+The information and commands below describe a completely manual update and build of the flatpak. In practice most of the work is automated via flathub's external-data-checker, this repository's auto-update workflow, and flathub-infra's build and publish actions triggered by commits to the master branch. Unless bugs show up or the automation goes off the rails, only the manifest (org.sabnzbd.sabnzbd.yaml) and the requirements-{flatpak,cryptography}.txt files occasionally need manual edits; requirements.txt as well as all pypi-dependencies and cargo-sources json files are fully generated.
 
 ### Update the manifest and requirements files
 
@@ -21,7 +21,6 @@ The information and commands below describe a completely manual update and build
 3. `python3 flatpak-pip-generator.py --runtime='org.freedesktop.Sdk//26.08' --requirements-file=requirements.txt --output pypi-dependencies`
 4. `python3 flatpak-pip-generator.py --runtime='org.freedesktop.Sdk//26.08' --requirements-file=requirements-flatpak.txt --output pypi-dependencies-flatpak --ignore-installed packaging`
 5. `python3 flatpak-pip-generator.py --runtime='org.freedesktop.Sdk//26.08' --requirements-file=requirements-cryptography.txt --output pypi-dependencies-cryptography`
-6. `python3 flatpak-pip-generator.py --runtime='org.freedesktop.Sdk//26.08' --requirements-file=requirements-orjson.txt --output pypi-dependencies-orjson`
 
 ### Generate Cargo dependencies
 
@@ -30,8 +29,6 @@ The information and commands below describe a completely manual update and build
 3. `python3 flatpak-cargo-generator.py Cargo-cryptography.lock -o cargo-sources-cryptography.json`
 4. `wget -O Cargo-maturin.lock https://github.com/PyO3/maturin/raw/refs/tags/v1.10.2/Cargo.lock` (adjust the tag to match the version in your updated [manifest file](https://github.com/flathub/org.sabnzbd.sabnzbd/blob/master/org.sabnzbd.sabnzbd.yaml))
 5. `python3 flatpak-cargo-generator.py Cargo-maturin.lock -o cargo-sources-maturin.json`
-6. `wget -O Cargo-orjson.lock https://raw.githubusercontent.com/ijl/orjson/refs/tags/3.11.5/Cargo.lock` (adjust the tag to match the version in your updated [manifest file](https://github.com/flathub/org.sabnzbd.sabnzbd/blob/master/org.sabnzbd.sabnzbd.yaml))
-7. `python3 flatpak-cargo-generator.py Cargo-orjson.lock -o cargo-sources-orjson.json`
 
 ### Build, install, and test
 
