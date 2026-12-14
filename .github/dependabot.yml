@@ -6,14 +6,5 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 10
-  - package-ecosystem: "gitsubmodule"
-    directory: "/"
-    allow:
-      - dependency-name: "shared-modules/libayatana-appindicator"
-    schedule:
-      interval: "monthly"
-    cooldown:
-      default-days: 10
     commit-message:
-      prefix: "Sync"
-      include: "scope"
+      prefix: "🤖"
