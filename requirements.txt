@@ -6,6 +6,7 @@ CT3
 feedparser
 guessit
 hachoir
+itsdangerous
 more-itertools
 notify2
 puremagic
