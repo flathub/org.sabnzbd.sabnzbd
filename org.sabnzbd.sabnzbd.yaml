@@ -46,7 +46,7 @@ cleanup:
 cleanup-commands:
   # Scriptlets installed by pip, not needed by SABnzbd
   - find ${FLATPAK_DEST}/bin -maxdepth 1 -type f -executable -not -name 'SABnzbd.py'
-    -not -name '7zz' -not -name 'par2' -not -name 'unrar' -ls -delete
+    -not -name '7zz' -not -name 'unrar' -ls -delete
   # Leftover broken symlinks
   - find ${FLATPAK_DEST}/bin -maxdepth 1 -type l ! -exec test -e {} \; -ls -delete
 modules:
@@ -186,22 +186,6 @@ modules:
       - type: patch
         # Patch origin is Debian, see https://github.com/debian-calibre/unrar-nonfree/tree/master/debian/patches
         path: patches/unrar-fix-buildflags.patch
-
-  - name: par2cmdline-turbo
-    buildsystem: autotools
-    sources:
-      - type: archive
-        url: https://github.com/animetosho/par2cmdline-turbo/archive/refs/tags/v1.5.0.tar.gz
-        sha256: 38ae0b5158c496c5fe60dfdfdc05ea18516a2efa9c3ea0dc2cd477df498937a3
-        x-checker-data:
-          type: anitya
-          project-id: 372791
-          is-important: true
-          url-template: https://github.com/animetosho/par2cmdline-turbo/archive/refs/tags/v$version.tar.gz
-      - type: script
-        dest-filename: autogen.sh
-        commands:
-          - autoreconf --verbose --force --install
 
   - name: avahi
     buildsystem: autotools
