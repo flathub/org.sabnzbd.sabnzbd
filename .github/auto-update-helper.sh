@@ -12,9 +12,9 @@ set -e -u
 # Modules only needed on windows or mac (separator=|)
 PYTHON_FOREIGN_LIBS="win32.*|ntsecuritycon|objc|servicemanager|pywintypes|Foundation|AppKit|PyObjCTools|timer|windows_toasts"
 # Modules handled directly in the manifest file or via an entry in EXTRA_LIBS such as gi->gobject (separator=|)
-PYTHON_MANIFEST_LIBS="cryptography|dbus|gi|orjson|sabnzbd|ujson"
-# Extra modules to insert (separator=\n)
-PYTHON_EXTRA_LIBS="pycairo\npygobject"
+PYTHON_MANIFEST_LIBS="cryptography|dbus|gi|sabnzbd"
+# Extra modules to insert (separator=|)
+PYTHON_EXTRA_LIBS="itsdangerous|pycairo|pygobject"
 # Python sources to search (space-separated files, directories, or glob patterns)
 SABNZBD_PYTHON_FILES="SABnzbd.py sabnzbd/*.py sabnzbd/utils/*.py"
 # ----- </config> --------------------------------------------------------------
@@ -56,7 +56,7 @@ done
 
 # Insert extra modules, set the sabctools version, replace underscores, sort, and print to stdout
 printf '%b' "$VERIFIED_LIST" \
-	| sed -e "\$a\\$PYTHON_EXTRA_LIBS" \
+	| sed -e "\$a\\$PYTHON_EXTRA_LIBS" | sed -e 's/|/\n/g' \
 	| sed -e "s/^sabctools$/&~=$SABCTOOLS_VERSION/" \
 	| sed -e "s/_/-/g" \
 	| sort -u -f

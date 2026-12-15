@@ -46,14 +46,13 @@ cleanup:
 cleanup-commands:
   # Scriptlets installed by pip, not needed by SABnzbd
   - find ${FLATPAK_DEST}/bin -maxdepth 1 -type f -executable -not -name 'SABnzbd.py'
-    -not -name '7zz' -not -name 'par2' -not -name 'unrar' -ls -delete
+    -not -name '7zz' -not -name 'unrar' -ls -delete
   # Leftover broken symlinks
   - find ${FLATPAK_DEST}/bin -maxdepth 1 -type l ! -exec test -e {} \; -ls -delete
 modules:
   # Assorted pypi dependencies, generated from requirements-*.txt
   - pypi-dependencies-flatpak.json
   - pypi-dependencies-cryptography.json
-  - pypi-dependencies-orjson.json
   # SABnzbd dependencies, generated from requirements.txt
   - pypi-dependencies.json
 
@@ -62,8 +61,8 @@ modules:
     cleanup: ['*']
     sources:
       - type: archive
-        url: https://gitlab.freedesktop.org/dbus/dbus/-/archive/dbus-1.16.2/dbus-dbus-1.16.2.tar.gz
-        sha256: d77cc71acd93e85f2bd2a6fe3a40e5bd023519e3e9fa9b5361e7109f42b74060
+        url: https://gitlab.freedesktop.org/dbus/dbus/-/archive/dbus-1.16.6/dbus-dbus-1.16.6.tar.gz
+        sha256: 823963ad1c6ba0b43e1c239aa2c9d548048a0dc03f9baeb166ecbe1cdf84f7b3
         x-checker-data:
           type: anitya
           project-id: 5356
@@ -80,7 +79,7 @@ modules:
           project-id: 402
           url-template: https://dbus.freedesktop.org/releases/dbus-python/dbus_python-$version.tar.gz
 
-  # Buildsystem used by cryptography, orjson
+  # Buildsystem used by cryptography
   - name: maturin
     buildsystem: simple
     build-options:
@@ -105,28 +104,6 @@ modules:
           name: maturin
           stable-only: true
 
-  - name: orjson
-    build-options:
-      append-path: /usr/lib/sdk/rust-stable/bin
-      env:
-        CARGO_HOME: /run/build/orjson/cargo
-        CARGO_NET_OFFLINE: 'true'
-        RUST_BACKTRACE: '1'
-    buildsystem: simple
-    build-commands:
-      - pip3 install --verbose --exists-action=i --no-index --find-links=file://${PWD}
-        --prefix=${FLATPAK_DEST} orjson --no-build-isolation
-    sources:
-      - cargo-sources-orjson.json
-      - type: file
-        # Remember to update the associated Cargo-*.lock and regenerate cargo-sources-*.json on every version bump!
-        url: https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz
-        sha256: d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f
-        x-checker-data:
-          type: pypi
-          name: orjson
-          stable-only: true
-
   - name: cryptography
     build-options:
       append-path: /usr/lib/sdk/rust-stable/bin
@@ -142,8 +119,8 @@ modules:
       - cargo-sources-cryptography.json
       - type: file
         # Remember to update the associated Cargo-*.lock and regenerate cargo-sources-*.json on every version bump!
-        url: https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz
-        sha256: 7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5
+        url: https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz
+        sha256: 1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483
         x-checker-data:
           type: pypi
           name: cryptography
@@ -176,8 +153,8 @@ modules:
     sources:
       - type: archive
         # Find the "UnRAR source" link at https://www.rarlab.com/rar_add.htm
-        url: https://www.rarlab.com/rar/unrarsrc-7.3.2.tar.gz
-        sha256: f61a1160d6e2ebbda2ad353c8e82f62ab4312f97fde23c6c2c982d25e0014f99
+        url: https://www.rarlab.com/rar/unrarsrc-7.3.3.tar.gz
+        sha256: d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970
         x-checker-data:
           type: anitya
           project-id: 13306
@@ -186,22 +163,6 @@ modules:
       - type: patch
         # Patch origin is Debian, see https://github.com/debian-calibre/unrar-nonfree/tree/master/debian/patches
         path: patches/unrar-fix-buildflags.patch
-
-  - name: par2cmdline-turbo
-    buildsystem: autotools
-    sources:
-      - type: archive
-        url: https://github.com/animetosho/par2cmdline-turbo/archive/refs/tags/v1.5.0.tar.gz
-        sha256: 38ae0b5158c496c5fe60dfdfdc05ea18516a2efa9c3ea0dc2cd477df498937a3
-        x-checker-data:
-          type: anitya
-          project-id: 372791
-          is-important: true
-          url-template: https://github.com/animetosho/par2cmdline-turbo/archive/refs/tags/v$version.tar.gz
-      - type: script
-        dest-filename: autogen.sh
-        commands:
-          - autoreconf --verbose --force --install
 
   - name: avahi
     buildsystem: autotools
@@ -258,8 +219,8 @@ modules:
       - desktop-file-edit --set-key=Exec --set-value="SABnzbd.py --browser 1 %F" /app/share/applications/sabnzbd.desktop
     sources:
       - type: archive
-        url: https://github.com/sabnzbd/sabnzbd/releases/download/5.1.3/SABnzbd-5.1.3-src.tar.gz
-        sha256: 12a01e30ce166297a375ffc3a761f98bf7d93260e040391497f643f8a3525fed
+        url: https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-src.tar.gz
+        sha256: 19f52a95ea87730526942d551073142f39982e94e64b15f12e09618a10b1ce10
         x-checker-data:
           type: anitya
           project-id: 44529
