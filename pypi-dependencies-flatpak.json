@@ -46,8 +46,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/ef/af/0f9dd5185438dabd0ef8e0b9dd449aa486259a46678f0f4ddbaee8a17203/scikit_build_core-1.2.0-py3-none-any.whl",
-                    "sha256": "f9f39809abdf23995bd146995da80372d5304ab74cda4adce2b5ef2d19d114a5"
+                    "url": "https://files.pythonhosted.org/packages/08/1e/0ac5e3c44ef24524b8baa4935230f1d6b30e664b33ec9bab101fe96539bb/scikit_build_core-1.2.1-py3-none-any.whl",
+                    "sha256": "e90df8cb74c7e5a8419f3228bc89001a93ec4d51e7f39c7170f2e28e76e2e998"
                 }
             ]
         }
