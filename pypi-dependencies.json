@@ -132,8 +132,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/85/a0/79a31f898092e145bd66e2b338fb0656979acb2bbbcae8220940fbfcd820/feedparser_sgmllib-2.1.0-py3-none-any.whl",
-                    "sha256": "2cab2d43b95a954f920f18aebce7a4dbbb3f539780b127e2aa114f579821e01d"
+                    "url": "https://files.pythonhosted.org/packages/47/97/c6acb712f0e194ca16f249a7a6b8760c39098e49a96104b135721694386c/feedparser_sgmllib-2.2.0-py3-none-any.whl",
+                    "sha256": "291234ce8ef9c212f25736a006b38c2cda22efa06ac1b1965290c96cde32b19e"
                 }
             ]
         },
@@ -161,8 +161,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/0d/4b/69571b283f47d71d3383a92e4eb9b3726d9064b3f3c7c9e186c4174631d4/rebulk-6.0.4-py3-none-any.whl",
-                    "sha256": "a95b79e131169e6f08aea958bb7be5b8124d577d2a959f87ccd4bfe7ce49eeb8"
+                    "url": "https://files.pythonhosted.org/packages/1a/fd/284bd8179742ba18e912113911ca5d9a7e27b56b71f9af41ab21af022fea/rebulk-6.1.2-py3-none-any.whl",
+                    "sha256": "25830a3f9ac5d65853bae183a4371a17f6b1bbf21789a61f61c06a634e5c61e2"
                 },
                 {
                     "type": "file",
@@ -236,8 +236,8 @@
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/8c/40/72fcaa2f4b850da0207c111be7d2748a57a1c8e8ab149fdc1618323a0b87/puremagic-2.3.0-py3-none-any.whl",
-                    "sha256": "15ce035fe4c3f23e884a105d07448a5a81dd2e297985bdb636928ddf89bb3fe7"
+                    "url": "https://files.pythonhosted.org/packages/2b/51/65fbc13f1b0300ce81a0acddcc00c2b3c68bbf0899324e7570cbe52175db/puremagic-2.3.1-py3-none-any.whl",
+                    "sha256": "2193f5b3a96da873aa37235841a8b2fc51e58c0e8c6de0806f37ad7028a1e23e"
                 }
             ]
         },
@@ -269,8 +269,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz",
-                    "sha256": "4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23"
+                    "url": "https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz",
+                    "sha256": "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
                 }
             ]
         },
@@ -316,8 +316,8 @@
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl",
-                    "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+                    "url": "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl",
+                    "sha256": "d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd"
                 }
             ]
         },
@@ -344,8 +344,8 @@
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/0d/4b/69571b283f47d71d3383a92e4eb9b3726d9064b3f3c7c9e186c4174631d4/rebulk-6.0.4-py3-none-any.whl",
-                    "sha256": "a95b79e131169e6f08aea958bb7be5b8124d577d2a959f87ccd4bfe7ce49eeb8"
+                    "url": "https://files.pythonhosted.org/packages/1a/fd/284bd8179742ba18e912113911ca5d9a7e27b56b71f9af41ab21af022fea/rebulk-6.1.2-py3-none-any.whl",
+                    "sha256": "25830a3f9ac5d65853bae183a4371a17f6b1bbf21789a61f61c06a634e5c61e2"
                 }
             ]
         },
@@ -406,8 +406,8 @@
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
-                    "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+                    "url": "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl",
+                    "sha256": "211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765"
                 },
                 {
                     "type": "file",
@@ -416,8 +416,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl",
-                    "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"
+                    "url": "https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl",
+                    "sha256": "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1"
                 },
                 {
                     "type": "file",
